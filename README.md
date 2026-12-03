@@ -1,4 +1,5 @@
 # eddy4R.york
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24790081.svg)](https://doi.org/10.5281/zenodo.24790081)
 
 ## Description 
 eddy4R.york is an R package that extends [eddy4R](https://github.com/NEONScience/eddy4R) by providing features and helpers that are used to build the WACL-York flux workflows. 
