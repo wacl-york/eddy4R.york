@@ -21,14 +21,14 @@ The major feature allows for flux workflows to be defined by relatively short co
 
 #### Installation
 
-The docker image can be installed using:
+The most recent version of the image is tagged `dev` and can be installed via the following command.
 
 ```
 docker pull ghcr.io/wacl-york/eddy4r.york:dev
 ```
 
 > [!NOTE]
-> This example is for the development version of the container, which should be considered 'unstable'. Packages with a tagged version number will be released in the future, or by request to be able to be included alongside publications.
+> This example is for the development version of the container, which should be considered 'unstable'. Packages with a tagged version number are 'static', and these should be used when archiving code alongside publications.
 
 #### Run the container
 
@@ -38,8 +38,6 @@ To run the container as an interactive session run the following:
 docker run --name eddy4r.york --rm -d -p 8787:8787 -v <extDir>:/home/rstudio/data ghcr.io/wacl-york/eddy4r.york:dev
 ```
 Where `<extDir>` is the path to the volume you wish to mount on your machine
-
-
 
 #### Configuring Run Parameters
 
@@ -121,7 +119,7 @@ Docker is not available on Viking - Apptainer is used instead. It is simple to c
 ```bash
 module load Apptainer/latest
 
-apptainer pull --docker-login /mnt/longship/users/<usr>/eddy4r.york docker://ghcr.io/wacl-york/eddy4r.york:0.1
+apptainer pull /mnt/longship/users/<usr>/eddy4r.york docker://ghcr.io/wacl-york/eddy4r.york:<tag>
 ```
 
 Once this is complete the file `eddy4r.york` should exist in `/mnt/longship/users/<usr>/`
@@ -216,7 +214,7 @@ Then, configure an array job similar to:
 #SBATCH --mail-user=abc123@york.ac.uk   # Where to send mail
 #SBATCH --output=%x_log/%x-%j.log       # Standard output log
 #SBATCH --error=%x_err/%x-%j.err        # Standard error log
-#SBATCH --array=0-23%10
+#SBATCH --array=0-23
 
 # Abort if any command fails
 set -e
@@ -237,9 +235,9 @@ apptainer exec --env FILE_SELECT=${FILE} --bind /users/<usr>/scratch:/scratch /m
 ```
 
 > [!IMPORTANT]
-> You must ammend the `--array=0-23%10` to match the number of containers you expect to spawn. Here we are processing 24 hours of data 10 jobs at a time. We filter the input files using the `$SLURM_ARRAY_TASK_ID` and pass this to the container using `--env`, which is then avalible to R via `Sys.getenv()`.
+> You must ammend the `--array=0-23` to match the number of containers you expect to spawn. Here we are processing 24 hours of data. We filter the input files using the `$SLURM_ARRAY_TASK_ID` and pass this to the container using `--env`, which is then available to R via `Sys.getenv()`.
 
 > [!NOTE]
-> You can should adjust the `--time` argument to be greater than but close to the time you expect each container to take to run. For hourly input files this is around 1 min, but you may wish to test this in advance.
+> You can should adjust the `--time` argument to be greater than but close to the time you expect each container to take to run. For hourly input files this is around 1 min, but you may wish to test this in advance as the time apptainer requires to initialise varies.
 
 You can then trigger the job via `sbatch` as usual. 
