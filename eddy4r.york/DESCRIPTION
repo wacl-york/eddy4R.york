@@ -1,6 +1,6 @@
 Package: eddy4R.york
 Title: eddy4R.york
-Version: 0.0.0.9000
+Version: 0.2.0
 Authors@R: 
     person("Will", "Drysdale", , "will.drysdale@york.ac.uk", role = c("aut", "cre"))
 Description: Extends the eddy4R suite of packages for use with the WACL-York flux workflows. 
@@ -9,6 +9,8 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.2.3
 License: AGPL (>= 3)
+Depends:
+    R (>= 4.1)
 Imports: 
     DataCombine,
     dplyr,
